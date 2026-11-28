@@ -5,7 +5,7 @@ Miniproyecto 2: juego del ahorcado desarrollado en **Java** con **JavaFX**, apli
 ## Características
 
 - Interfaz gráfica de escritorio con JavaFX.
-- Palabra secreta elegida al azar desde `palabras.txt`.
+- Palabra secreta elegida al azar desde `palabras.txt` (más de 400 palabras en español).
 - **6 intentos** por partida.
 - **Dibujo progresivo del ahorcado**: aparece una parte del muñeco por cada fallo.
 - **Vidas en corazones**: corazones rojos para las vidas restantes y grises para las perdidas.
@@ -100,6 +100,8 @@ computador
 algoritmo
 ventana
 ```
+
+Las palabras están escritas sin acentos ni `ñ` para que puedan formarse con el teclado de la A a la Z del juego.
 
 ### `historial.txt`
 
