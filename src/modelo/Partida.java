@@ -25,7 +25,7 @@ public class Partida{
         this.errores = 0;
         this.estado = EstadoPartida.EN_CURSO;   
     }
-
+// Procesar letras
     public ResultadoJugada procesarLetra(char letra) {
         if (estaTerminada()) {
             return ResultadoJugada.PARTIDA_TERMINADA;
@@ -38,7 +38,7 @@ public class Partida{
             return ResultadoJugada.REPETIDA;
         }
 
-        letrasProbadas.add(normalizada);
+        letrasProbadas.add(normalizada); // Si la letra es nueva
         int apariciones = contarApariciones(normalizada);
 
         if (apariciones > 0) {
@@ -51,7 +51,7 @@ public class Partida{
                 estado = EstadoPartida.VICTORIA;
             }
             return ResultadoJugada.ACIERTO;
-        } else {
+        } else { // Si la letra no hace parte de la palabra
             errores++;
             if (errores >= MAX_ERRORES) {
                 estado = EstadoPartida.DERROTA;

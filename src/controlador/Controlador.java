@@ -38,6 +38,7 @@ public class Controlador {
         vista.getBtnNuevaPartida().setOnAction(e -> onNuevaPartida());
         vista.getBtnVerHistorial().setOnAction(e -> onVerHistorial());
         vista.getBtnModo().setOnAction(e -> onCambiarModo());
+        vista.getBtnAyuda().setOnAction(e -> onAyuda());
         vista.setOnLetraSeleccionada(this::onLetraSeleccionada);
 
         if (escena != null) {
@@ -55,10 +56,14 @@ public class Controlador {
         vista.setModoOscuro(!vista.isModoOscuro());
     }
 
+    public void onAyuda() {
+        vista.mostrarAyuda();
+    }
+
     public void onNuevaPartida() {
         String nombreIngresado = vista.getNombreJugador();
         if (!validarNombre(nombreIngresado)) {
-            vista.mostrarMensaje("Nombre inválido: debe tener contenido y no incluir comas.");
+            vista.mostrarMensaje("Nombre invalido: debe tener contenido y no incluir comas.");
             vista.mostrarInfoLetra("");
             return;
         }
@@ -98,7 +103,7 @@ public class Controlador {
     private void onLetraSeleccionada(char letra) {
         procesarLetra(letra);
     }
-
+// uso de los enums
     public void procesarLetra(char letra) {
         if (partida == null) {
             vista.mostrarMensaje("Primero escribe tu nombre y pulsa Nueva partida.");
@@ -110,7 +115,7 @@ public class Controlador {
             vista.mostrarMensaje(
                 partida.getEstado() == EstadoPartida.VICTORIA ? "Victoria" : "Derrota"
             );
-            vista.mostrarInfoLetra("La partida ya terminó. Pulsa Nueva partida para jugar de nuevo.");
+            vista.mostrarInfoLetra("La partida ya termino. Pulsa Nueva partida para jugar de nuevo.");
             return;
         }
 
@@ -127,12 +132,12 @@ public class Controlador {
             );
         } else if (jugada == ResultadoJugada.ERROR) {
             char mayus = Character.toUpperCase(letra);
-            vista.mostrarInfoLetra("La letra " + mayus + " no está en la palabra.");
+            vista.mostrarInfoLetra("La letra " + mayus + " no esta en la palabra.");
         } else if (jugada == ResultadoJugada.REPETIDA) {
             char mayus = Character.toUpperCase(letra);
             vista.mostrarInfoLetra("Ya probaste la letra " + mayus + ".");
         } else if (jugada == ResultadoJugada.INVALIDA) {
-            vista.mostrarInfoLetra("Carácter inválido: pulsa una letra de la A a la Z.");
+            vista.mostrarInfoLetra("Caracter invalido: pulsa una letra de la A a la Z.");
         }
 
         if (partida.estaTerminada()) {
@@ -190,7 +195,7 @@ public class Controlador {
         }
         vista.mostrarTeclado(acertadas, falladas);
     }
-
+// uso de los enums
     public String mensajeParaJugada(ResultadoJugada jugada, char letra) {
         if (partida != null && partida.getEstado() == EstadoPartida.VICTORIA) {
             return "Victoria";
@@ -200,9 +205,9 @@ public class Controlador {
         }
         return switch (jugada) {
             case ACIERTO -> "Pulsa una letra en el teclado";
-            case ERROR -> "Letra incorrecta. Se descontó 1 intento.";
+            case ERROR -> "Letra incorrecta. Se desconto 1 intento.";
             case REPETIDA -> "Letra repetida. Se conservan los intentos.";
-            case INVALIDA -> "Dato inválido. Se conservan los intentos.";
+            case INVALIDA -> "Dato invalido. Se conservan los intentos.";
             case PARTIDA_TERMINADA -> "Partida terminada.";
         };
     }

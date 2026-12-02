@@ -24,7 +24,7 @@ public class Main extends Application {
         Scene escena = new Scene(vista.getRaiz(), 900, 680);
         controlador.iniciar(escena);
 
-        stage.setTitle("Hangman · El ahorcado");
+        stage.setTitle("Hangman El ahorcado");
         stage.setScene(escena);
         stage.setMinWidth(820);
         stage.setMinHeight(620);
@@ -36,11 +36,11 @@ public class Main extends Application {
     private void confirmarCierre(Stage stage, WindowEvent evento) {
         Alert alerta = new Alert(Alert.AlertType.CONFIRMATION);
         alerta.setTitle("Confirmar cierre");
-        alerta.setHeaderText("¿Seguro que quieres cerrar el juego?");
-        alerta.setContentText("La partida en curso no se guardará si aún no ha terminado.");
+        alerta.setHeaderText("Seguro que quieres cerrar el juego?");
+        alerta.setContentText("La partida en curso no se guardara si aun no ha terminado.");
         alerta.initOwner(stage);
 
-        ButtonType btnCerrar = new ButtonType("Sí, cerrar", ButtonBar.ButtonData.OK_DONE);
+        ButtonType btnCerrar = new ButtonType("Si, cerrar", ButtonBar.ButtonData.OK_DONE);
         ButtonType btnCancelar = new ButtonType("Cancelar", ButtonBar.ButtonData.CANCEL_CLOSE);
         alerta.getButtonTypes().setAll(btnCerrar, btnCancelar);
 

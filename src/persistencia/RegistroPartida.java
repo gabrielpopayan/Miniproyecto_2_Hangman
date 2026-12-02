@@ -35,11 +35,11 @@ public class RegistroPartida {
 
     public static RegistroPartida desdeLinea(String linea) {
         if (linea == null || linea.isBlank()) {
-            throw new IllegalArgumentException("La línea del historial está vacía.");
+            throw new IllegalArgumentException("La linea del historial esta vacia.");
         }
         String[] partes = linea.split(",");
         if (partes.length != 4) {
-            throw new IllegalArgumentException("Formato de registro inválido: " + linea);
+            throw new IllegalArgumentException("Formato de registro invalido: " + linea);
         }
         String nombre = partes[0].trim();
         String palabra = partes[1].trim();

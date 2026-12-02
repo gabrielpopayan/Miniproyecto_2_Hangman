@@ -33,7 +33,7 @@ public class RepositorioPalabras {
                 .collect(Collectors.toList());
 
             if (palabras.isEmpty()) {
-                throw new PalabrasNoDisponiblesException("El archivo palabras.txt está vacío.");
+                throw new PalabrasNoDisponiblesException("El archivo palabras.txt esta vacio.");
             }
             return palabras;
         } catch (IOException e) {

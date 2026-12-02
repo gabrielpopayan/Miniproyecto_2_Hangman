@@ -4,9 +4,8 @@ import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
 
-/**
- * Dibuja la horca y va mostrando las partes del muñeco según los errores cometidos.
- */
+// Dibuja la horca y va mostrando las partes del muneco segun los errores cometidos
+
 public class DibujoAhorcado extends Canvas {
     private static final double ANCHO = 240;
     private static final double ALTO = 300;
@@ -26,11 +25,11 @@ public class DibujoAhorcado extends Canvas {
         actualizar(0);
     }
 
-    /**
-     * Redibuja el ahorcado mostrando una parte del muñeco por cada error.
-     *
-     * @param errores cantidad de errores cometidos (0 a 6)
-     */
+    
+    //Redibuja el ahorcado mostrando una parte del muneco por cada error
+    
+    // errores cantidad de errores cometidos (0 a 6)
+     
     public void actualizar(int errores) {
         this.ultimosErrores = Math.max(0, Math.min(errores, MAX_PARTES));
 
